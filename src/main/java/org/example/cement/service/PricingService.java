@@ -13,10 +13,10 @@ public class PricingService {
         this.discountPolicy = discountPolicy;
         this.pricePerKg = pricePerKg;
     }
-    public Map<String, Double> calculatedTotal(OrderSource source1, String path1, OrderSource source2, String path2) throws IOException {
+    public Map<String, Double> calculatedTotal(OrderSource source, String path1, String path2) throws IOException {
         List<Order> orders = new ArrayList<>();
-        orders.addAll(source1.readOrder(path1));
-        orders.addAll(source2.readOrder(path2));
+        orders.addAll(source.readOrder(path1));
+        orders.addAll(source.readOrder(path2));
         orders.sort(Comparator.comparing(Order::getTime));
 
         Map<String, Double> companies = new LinkedHashMap<>();

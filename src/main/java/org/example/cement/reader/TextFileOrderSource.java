@@ -1,6 +1,7 @@
 package org.example.cement.reader;
 
 import org.example.cement.entity.Order;
+import org.example.cement.exception.InvalidSeparatorException;
 
 import java.io.IOException;
 import java.nio.file.Files;
@@ -9,17 +10,21 @@ import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
 
+
 public class TextFileOrderSource implements OrderSource {
-    private final String separator;
-    public TextFileOrderSource(String separator) {
-        this.separator = separator;
-    }
     @Override
     public List<Order> readOrder(String path) throws IOException {
         List<Order> orders = new ArrayList<>();
         List<String> lines = Files.readAllLines(Path.of(path));
+        String firstLine = lines.get(0);
+        String divide;
+        if (firstLine.contains("|")) {
+            divide = "\\|";
+        } else if (firstLine.contains("#")){
+            divide = "#";
+        } else throw new InvalidSeparatorException("Неизвестный символ");
         for (String line : lines) {
-            String[] parts = line.split(separator);
+            String[] parts = line.split(divide);
             LocalDateTime time = LocalDateTime.parse(parts[0]);
             String company = parts[1];
             double kg = Double.parseDouble(parts[2]);
