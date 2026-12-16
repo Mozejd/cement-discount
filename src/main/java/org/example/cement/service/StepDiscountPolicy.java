@@ -1,4 +1,4 @@
-package org.example.cement;
+package org.example.cement.service;
 
 public class StepDiscountPolicy implements DiscountPolicy {
     private final double startDiscount;

@@ -1,4 +1,4 @@
-package org.example.cement;
+package org.example.cement.entity;
 
 import java.time.LocalDateTime;
 
