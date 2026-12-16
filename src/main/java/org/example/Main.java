@@ -1,6 +1,9 @@
 package org.example;
 
-import org.example.cement.*;
+import org.example.cement.reader.TextFileOrderSource;
+import org.example.cement.service.DiscountPolicy;
+import org.example.cement.service.PricingService;
+import org.example.cement.service.StepDiscountPolicy;
 
 import java.io.IOException;
 
@@ -14,5 +17,6 @@ public class Main {
         for (Map.Entry<String, Double> r : result.entrySet()) {
             System.out.println(r.getKey() + ": " + r.getValue());
         }
+
     }
 }
