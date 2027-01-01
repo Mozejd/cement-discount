@@ -12,23 +12,29 @@ import java.util.List;
 
 
 public class TextFileOrderSource implements OrderSource {
+    private final List<OrderLineParser> parsers;
+    public TextFileOrderSource(List<OrderLineParser>parsers){
+        this.parsers = parsers;
+    }
     @Override
     public List<Order> readOrder(String path) throws IOException {
-        List<Order> orders = new ArrayList<>();
         List<String> lines = Files.readAllLines(Path.of(path));
-        String firstLine = lines.get(0);
-        String divide;
-        if (firstLine.contains("|")) {
-            divide = "\\|";
-        } else if (firstLine.contains("#")){
-            divide = "#";
-        } else throw new InvalidSeparatorException("Неизвестный символ");
-        for (String line : lines) {
-            String[] parts = line.split(divide);
-            LocalDateTime time = LocalDateTime.parse(parts[0]);
-            String company = parts[1];
-            double kg = Double.parseDouble(parts[2]);
-            orders.add(new Order(time, company, kg));
+        if(lines.isEmpty()){
+            return new ArrayList<>();
+        }
+        OrderLineParser chosenParser = null;
+        for (OrderLineParser parser : parsers){
+            if(parser.matches(lines.get(0))){
+                chosenParser = parser;
+                break;
+            }
+        }
+        if (chosenParser == null)  {
+            throw new InvalidSeparatorException("Неизвестный символ");
+        }
+        List<Order> orders = new ArrayList<>();
+        for(String line : lines) {
+            orders.add(chosenParser.parse(line));
         }
         return orders;
     }
